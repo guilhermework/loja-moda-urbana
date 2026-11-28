@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VITE_BASE_PATH: /sistemaMV/
-      VITE_SITE_URL: https://vortexot.github.io/sistemaMV
+      VITE_SITE_URL: https://guilhermework.github.io/sistemaMV
       VITE_STATIC_CATALOG: "true"
     steps:
       - name: Baixar repositório
