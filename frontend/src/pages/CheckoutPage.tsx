@@ -55,7 +55,7 @@ export default function CheckoutPage() {
   const { subtotal, descontos, total } = cartTotals(items);
   const returnHandled = useRef(false);
   const [fulfillmentMethod, setFulfillmentMethod] = useState<FulfillmentMethod>(() =>
-    sessionStorage.getItem("mv-fulfillment-method") === "pickup" ? "pickup" : "delivery",
+    sessionStorage.getItem("loja-fulfillment-method") === "pickup" ? "pickup" : "delivery",
   );
   const [shippingAddress, setShippingAddress] = useState<ShippingAddressInput>({
     postal_code: "",
@@ -67,7 +67,7 @@ export default function CheckoutPage() {
   const [demoPaymentPreview, setDemoPaymentPreview] = useState(false);
 
   useEffect(() => {
-    sessionStorage.setItem("mv-fulfillment-method", fulfillmentMethod);
+    sessionStorage.setItem("loja-fulfillment-method", fulfillmentMethod);
   }, [fulfillmentMethod]);
 
   const paymentsQuery = useQuery({
@@ -108,11 +108,11 @@ export default function CheckoutPage() {
         fulfillmentMethod === "delivery" ? shippingAddress : null,
         items.map(i => [i.product_id, i.qty]).sort(),
       ]);
-      const stored = sessionStorage.getItem("mv-checkout");
+      const stored = sessionStorage.getItem("loja-checkout");
       let attempt: {fingerprint: string; key: string} | null = null;
       try { attempt = stored ? JSON.parse(stored) : null; } catch { /* discard invalid browser state */ }
       if (attempt?.fingerprint !== fingerprint) attempt = { fingerprint, key: crypto.randomUUID() };
-      sessionStorage.setItem("mv-checkout", JSON.stringify(attempt));
+      sessionStorage.setItem("loja-checkout", JSON.stringify(attempt));
       const order = await apiPost<Order>("/orders", {
         idempotency_key: attempt.key,
         payment_method: paymentMethod,
@@ -146,8 +146,8 @@ export default function CheckoutPage() {
   const pixFlow = useMutation({
     mutationFn: () => createStoreOrder("pix"),
     onSuccess: async (order) => {
-      sessionStorage.removeItem("mv-checkout");
-      sessionStorage.removeItem("mv-fulfillment-method");
+      sessionStorage.removeItem("loja-checkout");
+      sessionStorage.removeItem("loja-fulfillment-method");
       clear();
       await queryClient.invalidateQueries({ queryKey: ["orders"] });
       navigate("/pedido-confirmado", { replace: true, state: { order } });
@@ -158,8 +158,8 @@ export default function CheckoutPage() {
   const captureMutation = useMutation({
     mutationFn: (orderId: string) => apiPost<Order>("/payments/paypal/capture", { order_id: orderId }),
     onSuccess: async (order) => {
-      sessionStorage.removeItem("mv-checkout");
-      sessionStorage.removeItem("mv-fulfillment-method");
+      sessionStorage.removeItem("loja-checkout");
+      sessionStorage.removeItem("loja-fulfillment-method");
       clear();
       await queryClient.invalidateQueries({ queryKey: ["orders"] });
       toast.success(`Pagamento aprovado! Pedido ${order.number} confirmado.`);
@@ -171,7 +171,7 @@ export default function CheckoutPage() {
   const cancelMutation = useMutation({
     mutationFn: (orderId: string) => apiPost<Order>("/payments/paypal/cancel", { order_id: orderId }),
     onSuccess: () => {
-      sessionStorage.removeItem("mv-checkout");
+      sessionStorage.removeItem("loja-checkout");
       toast("Pagamento cancelado. Seus itens continuam no carrinho.");
     },
     onError: (error) => toast.error(apiErrorMessage(error)),
@@ -239,8 +239,8 @@ export default function CheckoutPage() {
     return (
       <div data-testid="checkout-page" className="mx-auto w-full max-w-2xl px-4 py-24 text-center sm:px-8">
         <img
-          src={publicAsset("mv-logo.jpg")}
-          alt="MV Multimarcas"
+          src={publicAsset("logo.jpg")}
+          alt="Moda Urbana"
           width={150}
           height={150}
           className="mx-auto h-16 w-16 animate-glow-pulse rounded-xl border border-[#DAA520]/30 object-cover"
@@ -572,7 +572,7 @@ export default function CheckoutPage() {
                             <p className="text-sm font-bold text-emerald-300">QR Code ilustrativo — não pagável</p>
                             <div className="mx-auto mt-3 w-fit rounded-lg bg-white p-2">
                               <QRCodeSVG
-                                value="MV-MULTIMARCAS|DEMONSTRACAO|NAO-PAGAVEL"
+                                value="MODA-URBANA|DEMONSTRACAO|NAO-PAGAVEL"
                                 size={156}
                                 level="M"
                                 marginSize={1}

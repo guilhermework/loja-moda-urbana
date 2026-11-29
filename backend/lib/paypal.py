@@ -60,12 +60,12 @@ async def create_order(
                     {
                         "reference_id": reference,
                         "custom_id": reference,
-                        "description": f"MV Multimarcas — pedido {reference}",
+                        "description": f"Moda Urbana — pedido {reference}",
                         "amount": {"currency_code": "BRL", "value": f"{amount:.2f}"},
                     }
                 ],
                 "application_context": {
-                    "brand_name": "MV Multimarcas",
+                    "brand_name": "Moda Urbana",
                     "locale": "pt-BR",
                     "user_action": "PAY_NOW",
                     "shipping_preference": "NO_SHIPPING",

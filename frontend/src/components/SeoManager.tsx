@@ -11,15 +11,15 @@ interface RouteSeo {
 
 const PUBLIC_ROUTES: Record<string, RouteSeo> = {
   "/": {
-    title: "Streetwear e roupas esportivas | MV Multimarcas",
+    title: "Streetwear e roupas esportivas | Moda Urbana",
     description: SITE_DESCRIPTION,
     index: true,
   },
-  "/carrinho": { title: "Carrinho | MV Multimarcas", description: "Revise os itens adicionados ao carrinho.", index: false },
-  "/checkout": { title: "Finalizar compra | MV Multimarcas", description: "Revise o pedido antes de seguir para o pagamento.", index: false },
-  "/pedido-confirmado": { title: "Pedido confirmado | MV Multimarcas", description: "Confirmação do pedido na MV Multimarcas.", index: false },
-  "/login": { title: "Entrar ou criar conta | MV Multimarcas", description: "Acesse sua conta na MV Multimarcas.", index: false },
-  "/dashboard": { title: "Minha conta | MV Multimarcas", description: "Consulte pedidos e favoritos da sua conta.", index: false },
+  "/carrinho": { title: "Carrinho | Moda Urbana", description: "Revise os itens adicionados ao carrinho.", index: false },
+  "/checkout": { title: "Finalizar compra | Moda Urbana", description: "Revise o pedido antes de seguir para o pagamento.", index: false },
+  "/pedido-confirmado": { title: "Pedido confirmado | Moda Urbana", description: "Confirmação do pedido na Moda Urbana.", index: false },
+  "/login": { title: "Entrar ou criar conta | Moda Urbana", description: "Acesse sua conta na Moda Urbana.", index: false },
+  "/dashboard": { title: "Minha conta | Moda Urbana", description: "Consulte pedidos e favoritos da sua conta.", index: false },
 };
 
 const ADMIN_TITLES: Record<string, string> = {
@@ -72,7 +72,7 @@ function structuredData(baseUrl: string) {
     "@id": `${baseUrl}/#store`,
     name: SITE_NAME,
     url: `${baseUrl}/`,
-    logo: `${baseUrl}/mv-logo.jpg`,
+    logo: `${baseUrl}/logo.jpg`,
   };
 
   if (businessInfo.address) store.address = businessInfo.address;
@@ -118,7 +118,7 @@ export default function SeoManager() {
     const baseUrl = absoluteBaseUrl();
     const canonicalPath = location.pathname === "/" ? "/" : location.pathname;
     const canonicalUrl = new URL(canonicalPath.replace(/^\/+/, ""), `${baseUrl}/`).toString();
-    const imageUrl = new URL("mv-logo.jpg", `${baseUrl}/`).toString();
+    const imageUrl = new URL("logo.jpg", `${baseUrl}/`).toString();
 
     document.title = seo.title;
     upsertMeta("name", "description", seo.description);
@@ -145,7 +145,7 @@ export default function SeoManager() {
     }
     canonical.href = canonicalUrl;
 
-    const schemaId = "mv-structured-data";
+    const schemaId = "loja-structured-data";
     let schema = document.getElementById(schemaId) as HTMLScriptElement | null;
     if (seo.index) {
       if (!schema) {

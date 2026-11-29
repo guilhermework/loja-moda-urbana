@@ -15,14 +15,14 @@ test("homepage exposes indexable metadata and matching FAQ schema", async ({ pag
   await stubPublicApi(page);
   await page.goto("/");
 
-  await expect(page).toHaveTitle("Streetwear e roupas esportivas | MV Multimarcas");
+  await expect(page).toHaveTitle("Streetwear e roupas esportivas | Moda Urbana");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /streetwear/i);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /index, follow/);
   const origin = process.env.VITE_SITE_URL || new URL(page.url()).origin;
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new URL('/', origin).href);
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", new URL('/mv-logo.jpg', origin).href);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", new URL('/logo.jpg', origin).href);
 
-  const schema = await page.locator("#mv-structured-data").textContent();
+  const schema = await page.locator("#loja-structured-data").textContent();
   expect(schema).toContain('"@type":"FAQPage"');
   expect(schema).toContain("Como encontro uma peça específica?");
 
@@ -37,7 +37,7 @@ test("unknown routes are explicitly noindex", async ({ page }) => {
   await stubPublicApi(page);
   await page.goto("/pagina-inexistente");
 
-  await expect(page).toHaveTitle("Página não encontrada | MV Multimarcas");
+  await expect(page).toHaveTitle("Página não encontrada | Moda Urbana");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
-  await expect(page.locator("#mv-structured-data")).toHaveCount(0);
+  await expect(page.locator("#loja-structured-data")).toHaveCount(0);
 });

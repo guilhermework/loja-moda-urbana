@@ -97,7 +97,7 @@ test('signing in from checkout returns to the preserved purchase', async ({ page
   let signedIn = false;
   await page.addInitScript(() => {
     localStorage.setItem('gs-cart-v1', JSON.stringify([{
-      product_id: 'product', name: 'Camiseta MV', brand: 'MV', sku: 'MV-1',
+      product_id: 'product', name: 'Camiseta Loja', brand: 'Loja', sku: 'MU-1',
       price: 89.9, promo_price: null, image_file_id: null, qty: 1,
     }]));
   });

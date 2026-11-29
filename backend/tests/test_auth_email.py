@@ -25,7 +25,7 @@ async def test_resend_delivery_uses_server_secret_and_idempotency(monkeypatch):
 
     monkeypatch.setenv("AUTH_EMAIL_PROVIDER", "resend")
     monkeypatch.setenv("RESEND_API_KEY", "re_" + "a" * 32)
-    monkeypatch.setenv("AUTH_EMAIL_FROM", "MV Multimarcas <contato@loja.example>")
+    monkeypatch.setenv("AUTH_EMAIL_FROM", "Moda Urbana <contato@loja.example>")
     monkeypatch.setenv("PUBLIC_ORIGIN", "https://loja.example")
     monkeypatch.setattr(auth_email.httpx, "AsyncClient", lambda **_: Client())
 
@@ -59,7 +59,7 @@ async def test_resend_delivery_fails_closed(monkeypatch):
 
     monkeypatch.setenv("AUTH_EMAIL_PROVIDER", "resend")
     monkeypatch.setenv("RESEND_API_KEY", "re_" + "a" * 32)
-    monkeypatch.setenv("AUTH_EMAIL_FROM", "MV Multimarcas <contato@loja.example>")
+    monkeypatch.setenv("AUTH_EMAIL_FROM", "Moda Urbana <contato@loja.example>")
     monkeypatch.setattr(auth_email.httpx, "AsyncClient", lambda **_: Client())
 
     assert await auth_email.deliver(

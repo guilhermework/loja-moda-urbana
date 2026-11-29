@@ -9,8 +9,8 @@ export default function NotFound() {
       className="flex min-h-svh flex-col items-center justify-center bg-[#0B0B0B] px-4 text-center"
     >
       <img
-        src={publicAsset("mv-logo.jpg")}
-        alt="MV Multimarcas"
+        src={publicAsset("logo.jpg")}
+        alt="Moda Urbana"
         width={150}
         height={150}
         className="h-20 w-20 rounded-2xl border border-[#DAA520]/30 object-cover"

@@ -1,4 +1,4 @@
-# MV Multimarcas
+# Moda Urbana
 
 Loja virtual com catálogo, carrinho, pedidos, integração PayPal, área do cliente,
 painel administrativo e apresentação de mídia para a loja física.

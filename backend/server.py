@@ -98,7 +98,7 @@ class StatusCheckCreate(BaseModel):
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
-    return {"service": "mv-api", "status": "ok"}
+    return {"service": "loja-api", "status": "ok"}
 
 @api_router.get("/status", response_model=List[StatusCheck])
 async def get_status_checks():

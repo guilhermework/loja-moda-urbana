@@ -160,7 +160,7 @@ async def correios_quote(postal_code: str, quantity: int = 1) -> dict:
                 f"{_correios_base('preco')}/nacional",
                 headers=headers,
                 json={
-                    "idLote": "mv",
+                    "idLote": "loja",
                     "parametrosProduto": [
                         {**common, "coProduto": code, "nuRequisicao": str(index)}
                         for index, code in enumerate(service_codes, 1)

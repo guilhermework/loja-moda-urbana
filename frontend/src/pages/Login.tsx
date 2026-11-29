@@ -147,7 +147,7 @@ export default function Login() {
       <div className="relative hidden overflow-hidden rounded-2xl border border-[#DAA520]/20 lg:block">
         <img
           src={BRAND_IMAGE}
-          alt="Campanha MV Multimarcas"
+          alt="Campanha Moda Urbana"
           width={1200}
           height={800}
           decoding="async"
@@ -160,14 +160,14 @@ export default function Login() {
         <div className="relative z-10 flex h-full flex-col justify-between p-10">
           <div className="flex items-center gap-3">
             <img
-              src={publicAsset("mv-logo.jpg")}
-              alt="MV Multimarcas"
+              src={publicAsset("logo.jpg")}
+              alt="Moda Urbana"
               width={150}
               height={150}
               className="h-12 w-12 rounded-lg border border-[#DAA520]/30 object-cover"
             />
             <span className="font-heading text-sm font-extrabold uppercase tracking-[0.3em] text-white">
-              MV Multimarcas
+              Moda Urbana
             </span>
           </div>
           <div>

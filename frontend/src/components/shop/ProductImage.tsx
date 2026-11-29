@@ -25,7 +25,7 @@ export default function ProductImage({ fileId, name, productId, className }: Pro
       >
         <Shirt className="h-10 w-10 text-[#DAA520]/70" strokeWidth={1.5} />
         <span className="px-4 text-[10px] font-bold uppercase tracking-[0.25em] text-[#DAA520]">
-          MV Multimarcas
+          Moda Urbana
         </span>
         <span className="max-w-[85%] truncate px-2 text-xs text-[#BDBDBD]">{name}</span>
       </div>

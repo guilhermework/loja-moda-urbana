@@ -71,7 +71,7 @@ def _message(
     safe_site = escape(site)
     safe_token = escape(token or "")
     if action == "verify_email":
-        subject = "Confirme seu e-mail — MV Multimarcas"
+        subject = "Confirme seu e-mail — Moda Urbana"
         text = (
             f"Use este código para confirmar seu cadastro: {token}\n\n"
             f"O código expira em {minutes} minutos. "
@@ -79,13 +79,13 @@ def _message(
         )
         body = (
             "<h1>Confirme seu e-mail</h1>"
-            "<p>Use o código abaixo na tela de cadastro da MV Multimarcas:</p>"
+            "<p>Use o código abaixo na tela de cadastro da Moda Urbana:</p>"
             f"<p style=\"font-size:20px;font-weight:700;letter-spacing:1px;word-break:break-all\">{safe_token}</p>"
             f"<p>O código expira em {minutes} minutos.</p>"
             "<p>Se você não solicitou o cadastro, ignore esta mensagem.</p>"
         )
     elif action == "reset_password":
-        subject = "Redefinição de senha — MV Multimarcas"
+        subject = "Redefinição de senha — Moda Urbana"
         text = (
             f"Use este código para redefinir sua senha: {token}\n\n"
             f"O código expira em {minutes} minutos. "
@@ -93,13 +93,13 @@ def _message(
         )
         body = (
             "<h1>Redefinição de senha</h1>"
-            "<p>Use o código abaixo na tela de recuperação da MV Multimarcas:</p>"
+            "<p>Use o código abaixo na tela de recuperação da Moda Urbana:</p>"
             f"<p style=\"font-size:20px;font-weight:700;letter-spacing:1px;word-break:break-all\">{safe_token}</p>"
             f"<p>O código expira em {minutes} minutos.</p>"
             "<p>Se você não solicitou a alteração, ignore esta mensagem.</p>"
         )
     else:
-        subject = "Tentativa de cadastro — MV Multimarcas"
+        subject = "Tentativa de cadastro — Moda Urbana"
         text = (
             "Recebemos uma tentativa de cadastro com este e-mail. "
             f"Se não foi você, nenhuma ação é necessária.\n\n{site}"
@@ -112,7 +112,7 @@ def _message(
     html = (
         "<!doctype html><html lang=\"pt-BR\"><body style=\"margin:0;background:#0b0b0b;color:#f5f5f5;"
         "font-family:Arial,sans-serif\"><main style=\"max-width:560px;margin:0 auto;padding:32px\">"
-        "<p style=\"color:#daa520;font-weight:700;letter-spacing:2px\">MV MULTIMARCAS</p>"
+        "<p style=\"color:#daa520;font-weight:700;letter-spacing:2px\">MODA URBANA</p>"
         f"{body}<p><a href=\"{safe_site}\" style=\"color:#daa520\">Acessar a loja</a></p>"
         "</main></body></html>"
     )

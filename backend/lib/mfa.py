@@ -47,7 +47,7 @@ def decrypt_secret(value: str) -> str:
 
 
 def provisioning_uri(secret: str, email: str) -> str:
-    return pyotp.TOTP(secret).provisioning_uri(name=email, issuer_name="MV Multimarcas")
+    return pyotp.TOTP(secret).provisioning_uri(name=email, issuer_name="Moda Urbana")
 
 
 def recovery_digest(user_id: str, code: str) -> str:

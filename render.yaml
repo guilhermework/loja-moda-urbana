@@ -49,7 +49,7 @@ services:
       - key: PIX_KEY_TYPE
         value: phone
       - key: PIX_RECEIVER_NAME
-        value: MV MULTIMARCAS
+        value: MODA URBANA
       - key: PIX_RECEIVER_CITY
         value: VALPARAISO
       - key: PIX_RESERVATION_MINUTES

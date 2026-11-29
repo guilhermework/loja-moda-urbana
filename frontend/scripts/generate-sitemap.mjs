@@ -47,11 +47,11 @@ let indexHtml = await readFile(indexPath, "utf8");
 indexHtml = indexHtml
   .replace(
     /(<meta property="og:image" content=")[^"]*(" \/>)/,
-    `$1${siteBase}/mv-logo.jpg$2`,
+    `$1${siteBase}/logo.jpg$2`,
   )
   .replace(
     /(<meta name="twitter:image" content=")[^"]*(" \/>)/,
-    `$1${siteBase}/mv-logo.jpg$2`,
+    `$1${siteBase}/logo.jpg$2`,
   )
   .replace('<meta property="og:url" content="/" />', `<meta property="og:url" content="${siteBase}/" />`)
   .replace("</head>", `  <link rel="canonical" href="${siteBase}/" />\n  </head>`);
