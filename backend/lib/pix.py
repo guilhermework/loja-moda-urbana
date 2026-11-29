@@ -44,7 +44,7 @@ def pix_payload(*, key: str, amount: Decimal, txid: str) -> str:
         key = normalize_phone_key(key)
     if not key or len(key.encode("utf-8")) > 77:
         raise ValueError("Chave Pix inválida para QR Code.")
-    receiver = _ascii(os.getenv("PIX_RECEIVER_NAME", "MV MULTIMARCAS"), 25)
+    receiver = _ascii(os.getenv("PIX_RECEIVER_NAME", "MODA URBANA"), 25)
     city = _ascii(os.getenv("PIX_RECEIVER_CITY", "VALPARAISO"), 15)
     clean_txid = re.sub(r"[^A-Za-z0-9]", "", txid).upper()[:25] or "***"
     charge = amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)

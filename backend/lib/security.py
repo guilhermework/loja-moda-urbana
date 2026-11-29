@@ -20,8 +20,8 @@ if len(JWT_SECRET.encode()) < 32 or 'change-me' in JWT_SECRET.lower():
         raise RuntimeError('Configure JWT_SECRET aleatório com pelo menos 32 bytes.')
     # Local-only ephemeral key; restarting invalidates local sessions.
     JWT_SECRET = secrets.token_urlsafe(48)
-JWT_ISSUER = 'mv-multimarcas'
-JWT_AUDIENCE = 'mv-api'
+JWT_ISSUER = 'moda-urbana'
+JWT_AUDIENCE = 'loja-api'
 ACCESS_TTL = timedelta(minutes=30)
 REFRESH_TTL = timedelta(days=7)
 ACCESS_COOKIE = "gs_access_token"

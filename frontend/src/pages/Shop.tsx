@@ -41,7 +41,7 @@ const BRAND_IMAGE_SRCSET = [640, 960, 1280, 1600, 1920]
   .map((width) => `${publicAsset(`media/hero-${width}.webp`)} ${width}w`)
   .join(", ");
 
-const MARQUEE_TEXT = "MV MULTIMARCAS • PRESENÇA • MOVIMENTO • STREETWEAR • ";
+const MARQUEE_TEXT = "MODA URBANA • PRESENÇA • MOVIMENTO • STREETWEAR • ";
 const EMPTY_PRODUCTS: CatalogProduct[] = [];
 
 const FALLBACK_CATEGORIES = [
@@ -129,12 +129,12 @@ function ManifestoSection() {
     <section className="render-section manifesto-section" aria-labelledby="manifesto-title">
       <div className="manifesto-grid">
         <motion.div initial={reduceMotion ? false : { opacity: 0, scale: 0.985 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="manifesto-image-wrap">
-          <img src={EDITORIAL_IMAGE} srcSet={EDITORIAL_IMAGE_SRCSET} sizes="(min-width: 1024px) 50vw, 100vw" alt="Editorial MV Multimarcas" width={1200} height={800} loading="lazy" decoding="async" className="manifesto-image" />
-          <span className="manifesto-image-label">MV / 2026</span>
+          <img src={EDITORIAL_IMAGE} srcSet={EDITORIAL_IMAGE_SRCSET} sizes="(min-width: 1024px) 50vw, 100vw" alt="Editorial Moda Urbana" width={1200} height={800} loading="lazy" decoding="async" className="manifesto-image" />
+          <span className="manifesto-image-label">Moda / 2026</span>
         </motion.div>
         <div className="manifesto-content">
           <SectionHeader eyebrow="Manifesto" title="Antes da tendência, atitude." testId="shop-manifesto-title" id="manifesto-title" tone="light" />
-          <p className="manifesto-statement">A MV nasce no encontro entre rua, movimento e intenção. Selecionamos peças para quem usa o que veste como extensão da própria postura.</p>
+          <p className="manifesto-statement">A Moda Urbana nasce no encontro entre rua, movimento e intenção. Selecionamos peças para quem usa o que veste como extensão da própria postura.</p>
           <p className="manifesto-signature">Sem excesso. Sem personagem. Só presença.</p>
           <div className="manifesto-values" aria-label="Valores da marca"><span>Rua</span><span>Movimento</span><span>Presença</span></div>
         </div>
@@ -163,7 +163,7 @@ function CompleteTheLook({ products }: { products: CatalogProduct[] }) {
     <section className="render-section lookbook-section" aria-labelledby="lookbook-title">
       <div className="lookbook-shell">
         <div className="lookbook-intro">
-          <SectionHeader eyebrow="Curadoria MV" title="Complete o look" testId="shop-lookbook-title" id="lookbook-title" tone="light" copy="Uma leitura editorial com peças reais da coleção. Abra cada item para consultar os detalhes cadastrados." />
+          <SectionHeader eyebrow="Curadoria da loja" title="Complete o look" testId="shop-lookbook-title" id="lookbook-title" tone="light" copy="Uma leitura editorial com peças reais da coleção. Abra cada item para consultar os detalhes cadastrados." />
           <Link to="/#colecao" className="lookbook-link">Explorar coleção <ArrowRight aria-hidden="true" /></Link>
         </div>
         <div className="lookbook-products">{products.map((product, index) => <LookbookProduct key={product.id} product={product} featured={index === 0} />)}</div>
@@ -191,10 +191,10 @@ function TrustSection() {
 
 function BrandMoment() {
   return (
-    <section className="render-section brand-moment" aria-label="Momento editorial MV Multimarcas">
+    <section className="render-section brand-moment" aria-label="Momento editorial Moda Urbana">
       <img src={BRAND_IMAGE} srcSet={BRAND_IMAGE_SRCSET} sizes="100vw" alt="" width={1920} height={1080} loading="lazy" decoding="async" />
       <div className="brand-moment-shade" />
-      <div className="brand-moment-copy"><p>MV / Multimarcas</p><h2>O estilo chega antes das palavras.</h2><Link to="/#colecao">Encontrar minha próxima peça <ArrowRight aria-hidden="true" /></Link></div>
+      <div className="brand-moment-copy"><p>Moda / Urbana</p><h2>O estilo chega antes das palavras.</h2><Link to="/#colecao">Encontrar minha próxima peça <ArrowRight aria-hidden="true" /></Link></div>
     </section>
   );
 }

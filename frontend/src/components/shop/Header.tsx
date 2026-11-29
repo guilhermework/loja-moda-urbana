@@ -227,7 +227,7 @@ export default function Header() {
               className="border-[#3A352A] bg-[radial-gradient(circle_at_100%_0%,#30291b_0%,#11110f_34%,#0B0B0B_68%)] px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] data-[side=right]:w-[calc(100vw-1rem)] data-[side=right]:max-w-[28rem] [&_[data-slot=sheet-close]]:h-11 [&_[data-slot=sheet-close]]:w-11 sm:px-7"
             >
               <div className="pr-12">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E7B84B]">MV / Navegação</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E7B84B]">Loja / Navegação</p>
                 <SheetTitle id="mobile-menu-title" className="mt-2 font-heading text-3xl font-semibold uppercase tracking-[-0.035em] text-white">
                   Encontre sua direção.
                 </SheetTitle>
@@ -286,7 +286,7 @@ export default function Header() {
                   {count > 0 && <span className="text-[#DAA520]">({count})</span>}
                 </Link>
               </div>
-              <p className="mt-auto pt-5 text-[9px] uppercase tracking-[0.24em] text-[#6F6A61]">Vista sua presença. MV Multimarcas.</p>
+              <p className="mt-auto pt-5 text-[9px] uppercase tracking-[0.24em] text-[#6F6A61]">Vista sua presença. Moda Urbana.</p>
             </SheetContent>
           </Sheet>
         </div>

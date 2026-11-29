@@ -13,7 +13,7 @@ interface Props {
 const LOGO_SIZES = { sm: "h-9 w-9", md: "h-11 w-11", lg: "h-16 w-16" };
 const TEXT_SIZES = { sm: "text-xs", md: "text-sm", lg: "text-lg" };
 
-/** MV Multimarcas brand mark: the crown emblem logo plus the wordmark. */
+/** Moda Urbana brand mark: the store symbol plus the wordmark. */
 export default function BrandMark({
   to = "/",
   testId = "brand-mark",
@@ -24,8 +24,8 @@ export default function BrandMark({
   const content = (
     <>
       <img
-        src={publicAsset("mv-logo.jpg")}
-        alt="MV Multimarcas"
+        src={publicAsset("logo.jpg")}
+        alt="Moda Urbana"
         width={150}
         height={150}
         decoding="async"
@@ -42,10 +42,10 @@ export default function BrandMark({
               TEXT_SIZES[size],
             )}
           >
-            MV
+            Moda
           </span>
           <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#DAA520]">
-            Multimarcas
+            Urbana
           </span>
         </span>
       )}

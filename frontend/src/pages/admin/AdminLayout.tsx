@@ -47,15 +47,15 @@ function BrandBlock() {
   return (
     <Link to="/admin" data-testid="admin-logo" className="flex items-center gap-3">
       <img
-        src={publicAsset("mv-logo.jpg")}
-        alt="MV Multimarcas"
+        src={publicAsset("logo.jpg")}
+        alt="Moda Urbana"
         width={150}
         height={150}
         className="h-11 w-11 shrink-0 rounded-lg border border-[#DAA520]/30 object-cover"
       />
       <span className="flex flex-col leading-none">
         <span className="font-heading text-sm font-extrabold uppercase tracking-[0.2em] text-white">
-          MV
+          Moda
         </span>
         <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#DAA520]">
           Admin

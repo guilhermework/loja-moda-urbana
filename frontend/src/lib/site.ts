@@ -1,6 +1,6 @@
-export const SITE_NAME = "MV Multimarcas";
+export const SITE_NAME = "Moda Urbana";
 export const SITE_DESCRIPTION =
-  "Conheça a coleção de streetwear e roupas esportivas da MV Multimarcas.";
+  "Conheça a coleção de streetwear e roupas esportivas da Moda Urbana.";
 
 export const FAQ_ITEMS = [
   ["Como encontro uma peça específica?", "Use a busca por nome, marca ou SKU, ou filtre a coleção por categoria. A vista rápida reúne os detalhes cadastrados sem tirar você da Home."],

@@ -115,7 +115,7 @@ export default function CinematicHero() {
   }, [ready]);
 
   return (
-    <section className="cinematic-hero" data-testid="cinematic-hero" data-phase={phase} aria-label="MV Multimarcas — Vista sua presença">
+    <section className="cinematic-hero" data-testid="cinematic-hero" data-phase={phase} aria-label="Moda Urbana — Vista sua presença">
       <div className="cinematic-scene" aria-hidden="true">
         <img className="cinematic-media cinematic-poster" src={POSTER} alt="" width="1920" height="1080" fetchPriority="high" />
         <img ref={frameRef} className="cinematic-media cinematic-frame" src={FINAL_FRAME} alt="" width="1920" height="1080" fetchPriority="high" decoding="async"
@@ -126,7 +126,7 @@ export default function CinematicHero() {
         <div className="cinematic-shade" />
       </div>
       <div className="cinematic-content" inert={!ready} aria-hidden={!ready}>
-        <p className="cinematic-eyebrow cinematic-reveal">MV Multimarcas <span /> Streetwear & sport</p>
+        <p className="cinematic-eyebrow cinematic-reveal">Moda Urbana <span /> Streetwear & sport</p>
         <h1 className="cinematic-title cinematic-reveal">Vista sua<br /><span>presença.</span></h1>
         <p className="cinematic-description cinematic-reveal">O estilo chega antes das palavras.<br />Peças para quem se move diferente.</p>
         <div className="cinematic-actions">
@@ -136,7 +136,7 @@ export default function CinematicHero() {
           <Link to="/#colecao" className="cinematic-secondary cinematic-reveal">Ver coleção</Link>
         </div>
       </div>
-      <div className="cinematic-caption cinematic-reveal" aria-hidden="true"><span>ATITUDE EM CADA DETALHE</span><span>MV / MULTIMARCAS</span></div>
+      <div className="cinematic-caption cinematic-reveal" aria-hidden="true"><span>ATITUDE EM CADA DETALHE</span><span>MODA / URBANA</span></div>
       <a href="#categorias" className="cinematic-scroll cinematic-reveal" tabIndex={ready ? 0 : -1} aria-hidden={!ready}>
         Descubra a coleção <span aria-hidden="true">↓</span>
       </a>

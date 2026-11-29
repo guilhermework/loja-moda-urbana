@@ -2,9 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 const product = {
   id: "mobile-product",
-  name: "Camiseta MV Mobile",
-  sku: "MV-MOBILE-001",
-  brand: "MV Multimarcas",
+  name: "Camiseta Loja Mobile",
+  sku: "MU-MOBILE-001",
+  brand: "Moda Urbana",
   category_name: "Camisetas",
   category_slug: "camisetas",
   price: 89.9,
@@ -21,8 +21,8 @@ const product = {
 const publicProducts = Array.from({ length: 8 }, (_, index) => ({
   ...product,
   id: index === 0 ? product.id : `mobile-product-${index + 1}`,
-  sku: `MV-MOBILE-${String(index + 1).padStart(3, "0")}`,
-  name: ["Camiseta MV Mobile", "Tênis MV Mobile", "Moletom MV Mobile", "Calça MV Mobile", "Short MV Mobile", "Boné MV Mobile", "Jaqueta MV Mobile", "Regata MV Mobile"][index],
+  sku: `MU-MOBILE-${String(index + 1).padStart(3, "0")}`,
+  name: ["Camiseta Loja Mobile", "Tênis Loja Mobile", "Moletom Loja Mobile", "Calça Loja Mobile", "Short Loja Mobile", "Boné Loja Mobile", "Jaqueta Loja Mobile", "Regata Loja Mobile"][index],
   featured: index < 3,
 }));
 
@@ -184,11 +184,11 @@ test("cancelled PayPal flow preserves the cart and explains the recovery path", 
     if (pathname === "/api/catalog/products") return route.fulfill({ json: publicProducts });
     if (pathname === "/api/catalog/categories") return route.fulfill({ json: publicCategories });
     if (pathname === "/api/payments/status") return route.fulfill({ json: { paypal_configured: true, paypal_mode: "sandbox" } });
-    if (pathname === "/api/orders") return route.fulfill({ json: { id: "order-cancel", number: "MV-1", items: [] } });
+    if (pathname === "/api/orders") return route.fulfill({ json: { id: "order-cancel", number: "MU-1", items: [] } });
     if (pathname === "/api/payments/paypal/create") {
       return route.fulfill({ json: { approval_url: "http://localhost:3000/checkout?paypal=cancel&order_id=order-cancel" } });
     }
-    if (pathname === "/api/payments/paypal/cancel") return route.fulfill({ json: { id: "order-cancel", number: "MV-1", items: [] } });
+    if (pathname === "/api/payments/paypal/cancel") return route.fulfill({ json: { id: "order-cancel", number: "MU-1", items: [] } });
     return route.fulfill({ json: [] });
   });
 
@@ -220,7 +220,7 @@ test("menu, quick view and form remain accessible on a narrow dynamic viewport",
   await expect(menuDialog).toBeVisible();
   await expect(menuDialog).toHaveAttribute("aria-modal", "true");
   await expect(page.getByTestId("menu-search-input")).toBeFocused();
-  await expect(menuDialog).toContainText("MV / Navegação");
+  await expect(menuDialog).toContainText("Loja / Navegação");
   await page.mouse.wheel(0, 500);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(backgroundScroll);
 
@@ -345,7 +345,7 @@ test("admin keeps wide data inside its focusable table region", async ({ page })
       return;
     }
     if (pathname === "/api/admin/products") {
-      await route.fulfill({ json: [adminProduct, { ...adminProduct, id: "admin-product-2", sku: "MV-MOBILE-002" }] });
+      await route.fulfill({ json: [adminProduct, { ...adminProduct, id: "admin-product-2", sku: "MU-MOBILE-002" }] });
       return;
     }
     if (pathname === "/api/admin/categories") {

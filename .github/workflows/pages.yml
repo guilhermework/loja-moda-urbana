@@ -16,8 +16,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VITE_BASE_PATH: /sistemaMV/
-      VITE_SITE_URL: https://guilhermework.github.io/sistemaMV
+      VITE_BASE_PATH: /loja-moda-urbana/
+      VITE_SITE_URL: https://guilhermework.github.io/loja-moda-urbana
       VITE_STATIC_CATALOG: "true"
     steps:
       - name: Baixar repositório

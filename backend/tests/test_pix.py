@@ -10,14 +10,14 @@ def test_phone_key_is_normalized_to_brazilian_e164():
 
 def test_static_pix_payload_contains_amount_txid_and_valid_crc(monkeypatch):
     monkeypatch.setenv("PIX_KEY_TYPE", "phone")
-    monkeypatch.setenv("PIX_RECEIVER_NAME", "MV Multimarcas")
+    monkeypatch.setenv("PIX_RECEIVER_NAME", "Moda Urbana")
     monkeypatch.setenv("PIX_RECEIVER_CITY", "Valparaíso")
-    payload = pix_payload(key="61999999999", amount=Decimal("49.90"), txid="MV-abc-123")
+    payload = pix_payload(key="61999999999", amount=Decimal("49.90"), txid="MU-abc-123")
     assert "0014br.gov.bcb.pix" in payload
     assert "+5561999999999" in payload
     assert "540549.90" in payload
     assert "5906" not in payload
-    assert "MVABC123" in payload
+    assert "MUABC123" in payload
     assert payload.endswith("6304" + payload[-4:])
     assert len(payload[-4:]) == 4 and all(char in "0123456789ABCDEF" for char in payload[-4:])
 

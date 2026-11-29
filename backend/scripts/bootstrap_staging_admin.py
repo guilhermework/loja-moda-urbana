@@ -51,7 +51,7 @@ def _prompt() -> tuple[str, str, str]:
 def _generated_credentials() -> tuple[str, str, str]:
     alphabet = string.ascii_letters + string.digits
     password = "".join(secrets.choice(alphabet) for _ in range(24))
-    return "admin.staging@mv.example", "Administrador Staging", password
+    return "admin.staging@loja.example", "Administrador Staging", password
 
 
 def _write_credentials(path: Path, email: str, password: str, secret: str, recovery_codes: list[str]) -> None:

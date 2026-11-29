@@ -52,7 +52,7 @@ export default function CartPage() {
             testId="cart-empty"
             icon={ShoppingBag}
             title="Seu carrinho está vazio"
-            description="Explore a coleção MV Multimarcas e encontre as peças que combinam com o seu movimento."
+            description="Explore a coleção Moda Urbana e encontre as peças que combinam com o seu movimento."
             action={
               <Link to="/" data-testid="cart-continue-link" className={buttonVariants()}>
                 <ArrowLeft className="h-4 w-4" /> Continuar comprando

@@ -49,7 +49,7 @@ interface FormState {
 const EMPTY_FORM: FormState = {
   name: "",
   sku: "",
-  brand: "MV Multimarcas",
+  brand: "Moda Urbana",
   category_id: "",
   price: "",
   promo_price: "",

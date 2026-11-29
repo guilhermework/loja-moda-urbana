@@ -10,7 +10,7 @@ def _production(monkeypatch):
         "APP_ENV": "production",
         "JWT_SECRET": "7a83d16c42e95f08b13a74c962d05e17a4f09c38",
         "MONGO_URL": "mongodb+srv://service:synthetic@database.example/app",
-        "DB_NAME": "mv_multimarcas",
+        "DB_NAME": "moda_urbana",
         "PUBLIC_ORIGIN": "https://loja.example",
         "CORS_ORIGINS": "https://loja.example",
         "FORWARDED_ALLOW_IPS": "10.0.0.0/24",
@@ -133,7 +133,7 @@ def test_resend_email_configuration(monkeypatch):
     _production(monkeypatch)
     monkeypatch.setenv('AUTH_EMAIL_PROVIDER', 'resend')
     monkeypatch.setenv('RESEND_API_KEY', 're_' + 'a' * 32)
-    monkeypatch.setenv('AUTH_EMAIL_FROM', 'MV Multimarcas <contato@loja.example>')
+    monkeypatch.setenv('AUTH_EMAIL_FROM', 'Moda Urbana <contato@loja.example>')
     validate_production_config()
 
     monkeypatch.setenv('RESEND_API_KEY', 'invalid')

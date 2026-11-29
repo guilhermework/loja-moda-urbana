@@ -16,10 +16,10 @@ export default function Analytics() {
 
   useEffect(() => {
     if (!enabled || !measurementId) return;
-    if (!document.querySelector("script[data-mv-analytics]")) {
+    if (!document.querySelector("script[data-loja-analytics]")) {
       const script = document.createElement("script");
       script.async = true;
-      script.dataset.mvAnalytics = "true";
+      script.dataset.lojaAnalytics = "true";
       script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
       document.head.appendChild(script);
 
